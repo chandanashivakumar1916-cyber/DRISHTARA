@@ -1,0 +1,8 @@
+[project]
+name = "drishtara-api"
+version = "0.1.0"
+description = "DRISHTARA FastAPI Backend — Prevent. Investigate. Respond."
+requires-python = ">=3.12,<3.13"
+
+[tool.vercel]
+entrypoint = "app.main:app"

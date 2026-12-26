@@ -13,8 +13,10 @@ from app import models  # noqa: F401 - ensure all ORM models are registered on B
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     # Ensure database schema exists for zero-setup local SQLite development.
-    # For PostgreSQL production, run `alembic upgrade head`.
-    Base.metadata.create_all(bind=engine)
+    # For PostgreSQL production, run `alembic upgrade head` instead of auto-creating
+    # tables on every serverless cold start.
+    if not get_settings().is_production:
+        Base.metadata.create_all(bind=engine)
     yield
 
 
