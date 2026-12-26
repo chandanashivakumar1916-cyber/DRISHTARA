@@ -3,6 +3,17 @@ name = "drishtara-api"
 version = "0.1.0"
 description = "DRISHTARA FastAPI Backend — Prevent. Investigate. Respond."
 requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi==0.168.5",
+    "uvicorn==0.58.0",
+    "sqlalchemy==2.1.10",
+    "alembic==1.20.1",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "email-validator==2.4.0",
+    "argon2-cffi==25.1.0",
+    "python-multipart==0.0.37",
+]
 
 [tool.vercel]
 entrypoint = "app.main:app"
