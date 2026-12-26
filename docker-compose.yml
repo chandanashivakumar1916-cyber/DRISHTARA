@@ -1,0 +1,19 @@
+# Optional local PostgreSQL 16 service for development/staging.
+# Start with: docker compose up -d db
+# Change POSTGRES_PASSWORD before any non-local use.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: drishtara_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: drishtara
+      POSTGRES_USER: drishtara
+      POSTGRES_PASSWORD: change_me_local_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - drishtara_pgdata:/var/lib/postgresql/data
+
+volumes:
+  drishtara_pgdata:
